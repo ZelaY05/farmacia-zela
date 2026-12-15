@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS units (
   id TEXT PRIMARY KEY, slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL, phone TEXT NOT NULL,
-  address TEXT NOT NULL, is_open_24h INTEGER NOT NULL DEFAULT 0, is_published INTEGER NOT NULL DEFAULT 1,
+  address TEXT NOT NULL, is_open_24h INTEGER NOT NULL DEFAULT 0, maps_url TEXT, maps_label TEXT, plus_code TEXT, is_published INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL, updated_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS categories (

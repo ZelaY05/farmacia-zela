@@ -1,7 +1,7 @@
 export const confirmedUnits = [
-  { id: 'unit-y5', slug: 'y5', name: 'Unidade Y5', phone: '+244 941 164 066', address: 'Quarteirão dos Y, Prédio Y5', isOpen24h: true, isDemo: false },
-  { id: 'unit-d3', slug: 'd3', name: 'Unidade D3', phone: '+244 957 297 392', address: 'Quarteirão dos D, Prédio D3', isOpen24h: true, isDemo: false },
-  { id: 'unit-t19', slug: 't19', name: 'Unidade T19', phone: '+244 945 355 346', address: 'Quarteirão do T, Prédio T19', isOpen24h: true, isDemo: false }
+  { id: 'unit-y5', slug: 'y5', name: 'Unidade Y5', phone: '+244 941 164 066', address: 'Quarteirão dos Y, Prédio Y5', isOpen24h: true, mapsUrl: 'https://maps.app.goo.gl/GnrSS58JumdzcvKq5', mapsLabel: 'Ver no Google Maps', isDemo: false },
+  { id: 'unit-d3', slug: 'd3', name: 'Unidade D3', phone: '+244 957 297 392', address: 'Quarteirão dos D, Prédio D3, Kilamba, Angola', plusCode: '2734+G8 Kilamba, Angola', isOpen24h: true, mapsUrl: 'https://maps.app.goo.gl/KoPfK7CchErC8VYR6', mapsLabel: 'Ver fotos e direcções', isDemo: false },
+  { id: 'unit-t19', slug: 't19', name: 'Unidade T19', phone: '+244 945 355 346', address: 'Quarteirão do T, Prédio T19, Kilamba, Angola', plusCode: '2726+M2 Kilamba, Angola', isOpen24h: true, mapsUrl: 'https://maps.app.goo.gl/4jdWCgxPxdzUW7cQ8', mapsLabel: 'Ver fotos e direcções', isDemo: false }
 ];
 
 export const demoCategories = [

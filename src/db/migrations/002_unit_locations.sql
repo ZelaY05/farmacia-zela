@@ -1,0 +1,3 @@
+ALTER TABLE units ADD COLUMN maps_url TEXT;
+ALTER TABLE units ADD COLUMN maps_label TEXT;
+ALTER TABLE units ADD COLUMN plus_code TEXT;

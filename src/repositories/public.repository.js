@@ -6,8 +6,8 @@ const filterDemo = (items) => includeDemo ? items : items.filter((item) => !item
 
 export async function listUnits() {
   if (!remoteDb) return confirmedUnits;
-  const result = await remoteDb.execute('SELECT id, slug, name, phone, address, is_open_24h FROM units WHERE is_published = 1 ORDER BY name');
-  return result.rows.map((row) => ({ id: row.id, slug: row.slug, name: row.name, phone: row.phone, address: row.address, isOpen24h: Boolean(row.is_open_24h), isDemo: false }));
+  const result = await remoteDb.execute('SELECT id, slug, name, phone, address, is_open_24h, maps_url, maps_label, plus_code FROM units WHERE is_published = 1 ORDER BY name');
+  return result.rows.map((row) => ({ id: row.id, slug: row.slug, name: row.name, phone: row.phone, address: row.address, isOpen24h: Boolean(row.is_open_24h), mapsUrl: row.maps_url, mapsLabel: row.maps_label, plusCode: row.plus_code, isDemo: false }));
 }
 export async function getUnit(slug) { return (await listUnits()).find((item) => item.slug === slug); }
 
