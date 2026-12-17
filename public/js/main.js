@@ -25,4 +25,21 @@ const renderPosts = ({ data }) => { document.querySelector('#posts-grid').innerH
 
 const load = async () => { try { renderUnits(await getUnits()); renderProducts(await getProducts()); renderPosts(await getPosts()); } catch { ['#units-grid','#products-grid','#posts-grid'].forEach((selector) => message(document.querySelector(selector), 'A informação estará disponível em breve.')); } };
 document.querySelector('#product-search').addEventListener('submit', async (event) => { event.preventDefault(); const input = new FormData(event.currentTarget).get('search'); try { renderProducts(await getProducts(input)); } catch { message(document.querySelector('#products-grid'), 'Não foi possível pesquisar neste momento.'); } });
+document.querySelector('#contact-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const feedback = document.querySelector('#contact-feedback');
+  const data = Object.fromEntries(new FormData(form).entries());
+  feedback.textContent = 'A validar a mensagem…';
+  try {
+    const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error?.message || 'Não foi possível validar a mensagem.');
+    const subject = encodeURIComponent(`Contacto — ${data.name}`);
+    const body = encodeURIComponent(`${data.message}\n\nContacto: ${data.name}\nEmail: ${data.email}`);
+    feedback.textContent = 'Mensagem preparada. A abrir o seu programa de email…';
+    window.location.href = `mailto:farmaciazelafarmacia@gmail.com?subject=${subject}&body=${body}`;
+    form.reset();
+  } catch (error) { feedback.textContent = error.message; }
+});
 load();

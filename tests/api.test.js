@@ -18,4 +18,18 @@ test('unidades confirmadas são públicas', async () => {
   assert.equal(body.data.find((unit) => unit.slug === 'y5').phone, '+244 941 164 066');
 });
 
+test('agenda e serviços públicos estão disponíveis', async () => {
+  const agenda = await (await fetch(`${base}/api/agenda`)).json();
+  const services = await (await fetch(`${base}/api/services`)).json();
+  assert.equal(agenda.data.unitHours, '24 horas');
+  assert.equal(services.data.length, 3);
+});
+
+test('contacto valida os dados e fica preparado para entrega futura', async () => {
+  const response = await fetch(`${base}/api/contact`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Teste', email: 'teste@example.com', message: 'Mensagem de teste' }) });
+  const body = await response.json();
+  assert.equal(response.status, 202);
+  assert.equal(body.recipient, 'farmaciazelafarmacia@gmail.com');
+});
+
 test.after(() => server.close());

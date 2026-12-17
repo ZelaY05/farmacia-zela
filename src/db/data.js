@@ -4,6 +4,18 @@ export const confirmedUnits = [
   { id: 'unit-t19', slug: 't19', name: 'Unidade T19', phone: '+244 945 355 346', address: 'Quarteirão T, Prédio T19', plusCode: '2726+M2 Kilamba, Angola', isOpen24h: true, mapsUrl: 'https://maps.app.goo.gl/4jdWCgxPxdzUW7cQ8', mapsLabel: 'Ver fotos e direcções', isDemo: false }
 ];
 
+export const publicAgenda = {
+  title: 'Horários de atendimento',
+  unitHours: '24 horas',
+  note: 'Serviços específicos devem ser confirmados junto da unidade.'
+};
+
+export const publicServices = [
+  { slug: 'entrega', name: 'Entrega', status: 'Disponibilidade a confirmar por unidade' },
+  { slug: 'consultoria-farmaceutica', name: 'Consultoria farmacêutica', status: 'Informação e condições a confirmar' },
+  { slug: 'informacao-produtos', name: 'Informação sobre produtos', status: 'Catálogo informativo, sem compra online' }
+];
+
 export const demoCategories = [
   { id: 'cat-cuidado', slug: 'cuidados-diarios', name: 'Cuidados diários', isDemo: true },
   { id: 'cat-bem-estar', slug: 'bem-estar', name: 'Bem-estar', isDemo: true }

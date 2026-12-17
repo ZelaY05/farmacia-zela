@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { databaseMode } from './db/client.js';
 import { getPost, getProduct, getUnit, listCategories, listPosts, listProducts, listUnits } from './repositories/public.repository.js';
+import { publicAgenda, publicServices } from './db/data.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -18,6 +19,18 @@ const notFound = (res) => res.status(404).json({ error: { code: 'RESOURCE_NOT_FO
 
 app.get('/api', (_req, res) => res.json({ name: 'Farmácia Zela API', version: '0.1.0', mode: databaseMode }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', database: databaseMode }));
+app.get('/api/agenda', (_req, res) => res.json({ data: publicAgenda }));
+app.get('/api/services', (_req, res) => res.json({ data: publicServices, meta: { total: publicServices.length } }));
+
+app.post('/api/contact', (req, res) => {
+  const name = String(req.body?.name || '').trim();
+  const email = String(req.body?.email || '').trim();
+  const message = String(req.body?.message || '').trim();
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
+    return res.status(400).json({ error: { code: 'INVALID_CONTACT', message: 'Preencha nome, email e mensagem válidos.' } });
+  }
+  return res.status(202).json({ status: 'accepted', recipient: 'farmaciazelafarmacia@gmail.com', delivery: 'pending_email_provider', message: 'Mensagem validada. O envio automático será ativado quando o serviço de email estiver configurado.' });
+});
 
 app.get('/api/units', async (_req, res, next) => { try { const data = await listUnits(); res.json({ data, meta: { total: data.length } }); } catch (error) { next(error); } });
 app.get('/api/units/:slug', async (req, res, next) => { try {
