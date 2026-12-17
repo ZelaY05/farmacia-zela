@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Área reservada da Farmácia Zela.">
+  <title>Entrar | Farmácia Zela</title>
+  <link rel="icon" type="image/png" href="/assets/logo-symbol.png">
+  <link rel="apple-touch-icon" href="/assets/logo-symbol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#auth-main">Saltar para o conteúdo</a>
+  <header class="site-header auth-header">
+    <a class="brand" href="/" aria-label="Farmácia Zela — página inicial"><img class="brand-symbol" src="/assets/logo-symbol.png" alt=""><span class="brand-name"><small>FARMÁCIA</small><strong>ZELA</strong></span></a>
+    <a class="back-link" href="/">← Voltar ao website</a>
+  </header>
+  <main id="auth-main" class="auth-layout">
+    <div class="auth-intro"><p class="eyebrow"><span></span> Área reservada</p><h1>Entre para continuar.</h1><p>Uma área preparada para clientes e equipas da Farmácia Zela. O acesso será ativado numa próxima fase.</p><div class="auth-note"><strong>Conta Farmácia Zela</strong><span>Login seguro para acompanhar solicitações e gerir conteúdos.</span></div></div>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-card-heading"><span class="auth-mini-icon" aria-hidden="true">+</span><div><p class="eyebrow">Acesso</p><h2 id="auth-title">Iniciar sessão</h2></div></div>
+      <form id="login-form" class="auth-form">
+        <label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="email" required placeholder="nome@exemplo.com">
+        <label for="login-password">Palavra-passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="A sua palavra-passe">
+        <button class="button button-primary" type="submit">Entrar <span aria-hidden="true">→</span></button>
+        <p class="auth-feedback" id="login-feedback" role="status"></p>
+      </form>
+      <div class="auth-switch"><span>Ainda não tem conta?</span><button id="show-signup" type="button">Criar conta</button></div>
+      <form id="signup-form" class="auth-form is-hidden">
+        <label for="signup-name">Nome</label><input id="signup-name" name="name" type="text" autocomplete="name" required placeholder="O seu nome">
+        <label for="signup-email">Email</label><input id="signup-email" name="email" type="email" autocomplete="email" required placeholder="nome@exemplo.com">
+        <label for="signup-password">Criar palavra-passe</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres">
+        <button class="button button-primary" type="submit">Criar conta <span aria-hidden="true">→</span></button>
+        <p class="auth-feedback" id="signup-feedback" role="status"></p>
+        <div class="auth-switch"><span>Já tem conta?</span><button id="show-login" type="button">Iniciar sessão</button></div>
+      </form>
+    </section>
+  </main>
+  <footer class="auth-footer"><span>© Farmácia Zela</span><a href="mailto:farmaciazelafarmacia@gmail.com">farmaciazelafarmacia@gmail.com</a></footer>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
